@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FatalFansbiancaferreira</title>
+    <style>
+        :root {
+            --accent:    #c0394b;
+            --accent-dk: #a02f3e;
+            --bg:        #111111;
+            --bg2:       #1a1a1a;
+            --bg3:       #222222;
+            --border:    #2a2a2a;
+            --text:      #ffffff;
+            --muted:     #888888;
+            --radius:    50px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+            background: var(--bg);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 70px;
+        }
+
+        @media (min-width: 769px) {
+            .page-wrapper { box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+        }
+
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* ── TOP BAR ── */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .top-logo {
+            display: flex;
+            align-items: center;
+            /* ✏️ DISTÂNCIA entre logo e nome: ajuste o gap abaixo */
+            gap: -1px;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        .top-logo span   { color: var(--accent); font-weight: 700; }
+        .top-logo strong { color: var(--text);   font-weight: 400; }
+
+        /* ✏️ TAMANHO DO NOME: ajuste --logo-font abaixo */
+        :root { --logo-font: 1.1rem; }
+        .logo-name { font-size: var(--logo-font); letter-spacing: -0.3px; }
+        .top-bell {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            padding: 4px;
+        }
+
+        /* ── BANNER ── */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+        .banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.25);
+        }
+        .banner-menu {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: rgba(0,0,0,0.55);
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            color: white;
+            z-index: 10;
+        }
+
+        /* ── AVATAR ── */
+        .avatar-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 16px;
+            margin-top: -44px;
+            position: relative;
+            z-index: 5;
+        }
+        .avatar-circle {
+            width: 90px; height: 90px;
+            border: 3px solid var(--bg);
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--bg3);
+            flex-shrink: 0;
+        }
+        .avatar-circle img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .avatar-stats {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding-bottom: 6px;
+        }
+        .avatar-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* ── CARD PERFIL ── */
+        .profile-card { padding: 10px 16px 16px; }
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .profile-username {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .profile-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+        .bio {
+            font-size: 0.84rem;
+            color: #ccc;
+            line-height: 1.55;
+            margin-bottom: 6px;
+        }
+        .read-more-btn {
+            color: var(--accent);
+            font-size: 0.82rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+        }
+        .social-icon {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .social-icon a {
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+
+        /* ── ENVIAR PRESENTE ── */
+        .gift-bar {
+            margin: 4px 16px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        /* ── SEPARADOR ── */
+        .divider { height: 1px; background: var(--border); margin: 0 16px; }
+
+        /* ── ASSINATURA ── */
+        .sub-section { padding: 16px; }
+        .sub-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .sub-link { display: block; text-decoration: none; margin-bottom: 10px; }
+        .sub-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #c0394b, #9b2d3c);
+            color: white;
+            letter-spacing: 0.3px;
+            transition: opacity 0.2s;
+        }
+        .sub-btn:hover { opacity: 0.88; }
+        .sub-btn .price { font-weight: 700; }
+
+        /* ── TABS ── */
+        .tabs-wrap {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px 8px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--muted);
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        /* ── CONTEÚDO BLOQUEADO ── */
+        .locked-card {
+            margin: 16px;
+            background: var(--bg2);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .locked-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .locked-avatar { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--bg3); }
+        .locked-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .locked-username { font-size: 0.82rem; color: var(--muted); }
+        .locked-body {
+            padding: 32px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(180deg, var(--bg2) 0%, #0d0d0d 100%);
+        }
+        .locked-body svg { color: #555; }
+        .locked-body p { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+
+        /* ── FOOTER ── */
+        .footer { text-align: center; padding: 20px 16px 10px; font-size: 0.72rem; color: #444; }
+
+        /* ── BARRA INFERIOR ── */
+        #bottom-nav {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            height: 62px;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            z-index: 200;
+            justify-content: space-around;
+            align-items: center;
+        }
+        #bottom-nav a {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.6rem;
+            gap: 3px;
+            position: relative;
+        }
+        #bottom-nav a.active { color: var(--text); }
+        .nav-badge {
+            position: absolute;
+            top: -2px;
+            right: calc(50% - 20px);
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            width: 16px; height: 16px;
+            font-size: 0.48rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-avatar {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="#" class="top-logo" id="btn-logo">
+            <img src="logo.jpg" alt="FatalFans" style="
+                height: 26px;
+                width: auto;
+                object-fit: contain;
+                filter: invert(1) hue-rotate(180deg) saturate(2) brightness(0.85);
+                mix-blend-mode: screen;
+            ">
+            <span class="logo-name"><span style="color:#c0394b; font-weight:700;">fatal</span><span style="color:#c0394b; font-weight:400;">fans</span></span>
+        </a>
+        <button class="top-bell" id="btn-bell">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner" style="border-radius: 0 0 25px 25px;">
+        <img src="capa_privacy_ant.jpg" alt="Capa">
+        <div class="banner-overlay"></div>
+        <button class="banner-menu" id="btn-dots">
+            <svg width="14" height="11" viewBox="0 0 4 18" fill="white">
+                <circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- AVATAR + STATS -->
+    <div class="avatar-row">
+        <div class="avatar-circle">
+            <img src="privacy_img_ant.jpg" alt="Foto de Perfil">
+        </div>
+        <div class="avatar-stats">
+            <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="2"/>
+    <line x1="7" y1="2" x2="7" y2="22"/>
+    <line x1="17" y1="2" x2="17" y2="22"/>
+    <line x1="2" y1="7" x2="7" y2="7"/>
+    <line x1="2" y1="17" x2="7" y2="17"/>
+    <line x1="17" y1="7" x2="22" y2="7"/>
+    <line x1="17" y1="17" x2="22" y2="17"/>
+    <line x1="2" y1="12" x2="22" y2="12"/>
+</svg>
+<b style="color: white;">85</b>
+</span>
+<span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+    </svg>
+    <b style="color: white;">541</b>
+</span>
+<span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
+    <b style="color: white;">21,5mil</b>
+</span>
+        </div>
+    </div>
+
+    <!-- CARD PERFIL -->
+    <div class="profile-card">
+        <p class="profile-name">Bianca Ferreira</p>
+        <p class="profile-username">@biaferreira</p>
+        <p class="profile-time">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            47h 52min de conteúdo
+        </p>
+        <p class="bio">
+            Conteúdo exclusivo e provocante Só pra quem sabe apreciar.🤤<br>
+            <span class="bio-full" style="display:none;">100% Explícitos e atendimentos REAIS 💕</span>
+        </p>
+        <button class="read-more-btn" id="readMoreToggle">Ler mais</button>
+
+        <!-- Ícone social X -->
+        <div class="social-icon">
+            <a href="#" id="btn-instagram">
+                <!-- Instagram -->
+                <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+            </a>
+            <a href="#" id="btn-xtwitter">
+                <!-- X -->
+                <svg width="20" height="20" viewBox="0 0 512 512" fill="currentColor"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48z"/></svg>
+            </a>
+            <a href="#" id="btn-platform-logo">
+                <!-- Logo plataforma -->
+                <img src="logo.jpg" alt="FatalFans" style="
+                height: 30px;
+                width: auto;
+                object-fit: contain;
+                filter: invert(1) hue-rotate(180deg) saturate(2) brightness(0.85);
+                mix-blend-mode: screen;
+            ">
+            </a>
+        </div>
+    </div>
+
+    <!-- ENVIAR PRESENTE -->
+<a href="https://pay.fatalfancomprasegura.online/6a1433ef2da6d299f289aadb" data-gift="true" style="text-decoration:none;">
+    <div class="gift-bar" style="border-radius: 50px;">
+        <div style="width:22px;height:22px;border-radius:100%;border:2.5px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        Enviar presente
+    </div>
+</a>
+
+    <!-- CARD OFERTA DE ASSINATURA -->
+<div style="margin: 0 16px 16px; border: 1px solid var(--border); border-radius: 24px; overflow: hidden;">
+    <!-- Header do card -->
+    <div style="background: #000000; padding: 11px 16px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px solid var(--border);">
+        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text);">Oferta de Assinatura</span>
+        <span>🔥</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">Encerra em 3 dias</span>
+    </div>
+    <!-- Corpo do card -->
+    <div style="background: #242424; padding: 14px 16px;">
+        <!-- Preço + Badge economia -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+            <div>
+                <p style="font-size: 1.5rem; font-weight: 600; color: var(--text); line-height: 1.2;">R$ 19,28<span style="font-size:1rem; font-weight:500;">/mês</span></p>
+                <p style="font-size: 0.72rem; color: var(--muted); margin-top: 3px;">(Válido apenas 1 mês)</p>
+            </div>
+            <div style="text-align: right;">
+                <!-- Badge verde com fundo transparente -->
+                <span style="display: inline-block; background: rgba(74, 222, 128, 0.15); border-radius: 899px; padding: -0px 15px;">
+                    <span style="font-size: 0.78rem; font-weight: 700; color: #39ff14;">Economize 83%</span>
+                </span>
+                <p style="font-size: 0.72rem; color: var(--muted); text-decoration: line-through; margin-top: 5px;">Preço original R$ 69,90</p>
+            </div>
+        </div>
+        <!-- Avatar + balão mensagem -->
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+            <img src="privacy_img_ant.jpg" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;pointer-events:none;">
+            <div style="background: #2a2a2a; border-radius: 20px; padding: 10px 14px; font-size: 0.8rem; color: #ccc;">
+                Não deixe essa oportunidade passar!
+            </div>
+        </div>
+
+            <!-- Botão Assinar agora -->
+            <a href="https://pay.fatalfancomprasegura.online/6a1433ef2da6d299f289aadb" data-label="1 mês" data-price="R$ 19,28" style="display:block; text-decoration:none;">
+                <button style="width:100%; padding:15px; border:none; border-radius:50px; background:linear-gradient(135deg,#c0394b,#9b2d3c); color:#ffffff; font-size:1rem; font-weight:200; cursor:pointer; letter-spacing:0.3px;">
+                    <b style="font-size: 0.75rem;">Assinar agora</b>
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <!-- PACOTES -->
+    <div class="sub-section">
+        <p class="sub-title">Pacotes de assinatura</p>
+        <a href="https://pay.fatalfancomprasegura.online/6a143409c9da18822f4082e0" class="sub-link">
+    <button style="width:100%; padding:15px; border:none; border-radius:50px; background:linear-gradient(135deg,#c0394b,#9b2d3c); color:#ffffff; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size: 0.75rem;">3 MESES (50% off)</span>
+        <span style="font-size: 0.75rem;">R$ 71,04</span>
+    </button>
+</a>
+<a href="https://pay.fatalfancomprasegura.online/6a143427c9da18822f4082fa" class="sub-link">
+    <button style="width:100%; padding:15px; border:none; border-radius:50px; background:linear-gradient(135deg,#c0394b,#9b2d3c); color:#ffffff; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size: 0.75rem;">6 MESES (50% off)</span>
+<span style="font-size: 0.75rem;">R$ 111,99</span>
+    </button>
+</a>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs-wrap">
+        <button class="tab-btn active" data-tab="posts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="7" width="18" height="13" rx="2"/>
+    <path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/>
+    <line x1="3" y1="11" x2="21" y2="11"/>
+</svg>
+            685 Posts
+        </button>
+        <button class="tab-btn" data-tab="media">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <circle cx="8.5" cy="8.5" r="1.5"/>
+    <path d="M21 15l-5-5L5 21"/>
+    <circle cx="17" cy="15" r="4" fill="currentColor" stroke="none" opacity="0.15"/>
+    <polygon points="15.5,13.5 15.5,16.5 18.5,15" fill="currentColor" stroke="none"/>
+</svg>
+            651 Mídias
+        </button>
+    </div>
+
+    <!-- CONTEÚDO BLOQUEADO — estilo FatalFans -->
+    <div style="margin: 16px; background: #1c1c1e; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.5);">
+        <!-- Header: avatar + username -->
+        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #1c1c1e;">
+            <img src="privacy_img_ant.jpg" style="width:38px; height:38px; border-radius:50%; object-fit:cover; pointer-events:none;">
+            <span style="font-size:0.85rem; color:#ccc; font-weight:500;">@biaferreira</span>
+        </div>
+        <!-- Imagem bloqueada com gradiente -->
+        <div style="position:relative; width:100%; height:260px; overflow:hidden;">
+            <img src="privacy_img_ant.jpg" style="width:100%; height:100%; object-fit:cover; object-position:center top; filter:blur(18px) brightness(0.4); pointer-events:none;">
+            <!-- Gradiente cinza escuro → claro (igual ao print) -->
+            <div style="position:absolute; inset:0; background: linear-gradient(180deg, #2a2a2a 0%, #555 50%, #aaa 100%);"></div>
+            <!-- Cadeado centralizado -->
+            <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2.5"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <!-- Stats abaixo do cadeado -->
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <span style="display:flex; align-items:center; gap:5px; font-size:0.78rem; color:rgba(255,255,255,0.5);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                        541
+                    </span>
+                    <span style="display:flex; align-items:center; gap:5px; font-size:0.78rem; color:rgba(255,255,255,0.5);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                        85
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">FatalFans © 2026</div>
+
+</div><!-- /page-wrapper -->
+
+<!-- ── BARRA INFERIOR ── -->
+<nav id="bottom-nav">
+
+    <!-- Home: casinha com arco interno -->
+    <a href="#" class="active">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5V15a1.5 1.5 0 0 0-3 0v6.5H4.5A1.5 1.5 0 0 1 3 20V10.5z"/>
+        </svg>
+        Home
+    </a>
+
+    <!-- Pagos: estrela outline -->
+    <a href="#">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        Pagos
+    </a>
+
+    <!-- Busca: lupa -->
+    <a href="#">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"/>
+            <line x1="17" y1="17" x2="22" y2="22"/>
+        </svg>
+        Busca
+    </a>
+
+<!-- Chat: bolha oval com 3 pontos, bico inferior esquerdo -->
+<a href="#">
+    <div style="position: relative; display: inline-flex;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 12c0 4.4-3.6 8-8 8a8.4 8.4 0 0 1-3.5-.8L3 21l1.8-5A7.9 7.9 0 0 1 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>
+            <circle cx="8.5"  cy="12" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="12"   cy="12" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+    </div>
+    Chat
+</a>
+
+    <!-- Painel: BI em círculo cinza escuro -->
+    <a href="#">
+        <div style="
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #3a3a3a;
+            color: #ccc;
+            font-size: 0.62rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+        ">BI</div>
+        Painel
+    </a>
+
+</nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Ler mais
+    var toggle = document.getElementById("readMoreToggle");
+    if (toggle) {
+        toggle.addEventListener("click", function () {
+            var full = document.querySelector(".bio-full");
+            if (full.style.display === "none") {
+                full.style.display = "inline";
+                this.textContent = "Ler menos";
+            } else {
+                full.style.display = "none";
+                this.textContent = "Ler mais";
+            }
+        });
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(function(tab) {
+        tab.addEventListener("click", function () {
+            document.querySelectorAll(".tab-btn").forEach(function(t){ t.classList.remove("active"); });
+            tab.classList.add("active");
+        });
+    });
+
+    // Bloqueio
+    function bloquearContexto(e)  { e.preventDefault(); return false; }
+    function bloquearDrag(e)      { e.preventDefault(); return false; }
+    function bloquearTeclas(e) {
+        if (
+            (e.ctrlKey && /^[suSU]$/.test(e.key)) ||
+            (e.ctrlKey && e.shiftKey && /^[ijIJ]$/.test(e.key)) ||
+            e.key === "F12" || e.key === "PrintScreen"
+        ) { e.preventDefault(); return false; }
+    }
+    document.addEventListener("contextmenu", bloquearContexto);
+    document.addEventListener("dragstart",   bloquearDrag);
+    document.addEventListener("keydown",     bloquearTeclas);
+    document.body.style.userSelect = "none";
+
+});
+</script>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 1 — CONFIRMAÇÃO DE PLANO (visual único, centralizado)
+════════════════════════════════════════════ -->
+<div id="modal-confirm" style="
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center;
+    padding: 0 18px;
+">
+    <div style="
+        background: #111;
+        border: 1px solid #2a2a2a;
+        border-radius: 20px;
+        width: 100%; max-width: 360px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+        animation: popIn .25s ease;
+    ">
+        <!-- Faixa vermelha topo -->
+        <div style="background: linear-gradient(135deg,#c0394b,#9b2d3c); padding: 16px 20px; display:flex; align-items:center; gap:12px;">
+            <img src="privacy_img_ant.jpg" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.3); flex-shrink:0; pointer-events:none;">
+            <div>
+                <p style="margin:0; font-size:0.88rem; font-weight:700; color:#fff;">Bianca Ferreira</p>
+                <p style="margin:0; font-size:0.72rem; color:rgba(255,255,255,0.7);">Conteúdo exclusivo liberado após assinatura</p>
+            </div>
+        </div>
+        <!-- Corpo -->
+        <div style="padding: 20px 20px 22px;">
+            <!-- Plano selecionado -->
+            <div style="background:#1a1a1a; border-radius:12px; padding:14px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <p style="margin:0 0 2px; font-size:0.7rem; color:#888; text-transform:uppercase; letter-spacing:0.8px;">Plano selecionado</p>
+                    <p style="margin:0; font-size:0.85rem; font-weight:600; color:#fff;" id="modal-plan-label">—</p>
+                </div>
+                <p style="margin:0; font-size:1.2rem; font-weight:800; color:#fff;" id="modal-plan-price">—</p>
+            </div>
+            <!-- Garantias -->
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:18px;">
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:#bbb;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Pagamento 100% seguro via PIX
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:#bbb;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Acesso liberado imediatamente após confirmação
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:#bbb;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Cancele quando quiser, sem burocracia
+                </div>
+            </div>
+            <button id="btn-confirm-yes" style="
+                width: 100%; padding: 14px; margin-bottom: 10px;
+                border: none; border-radius: 50px;
+                background: linear-gradient(135deg, #c0394b, #9b2d3c);
+                color: #fff; font-size: 0.92rem; font-weight: 700;
+                cursor: pointer; letter-spacing: 0.3px;
+                -webkit-appearance: none; appearance: none;
+            ">Confirmar assinatura</button>
+            <button id="btn-confirm-no" style="
+                width: 100%; padding: 12px;
+                border: 1px solid #2a2a2a; border-radius: 50px;
+                background: none; color: #888;
+                font-size: 0.82rem; cursor: pointer;
+                -webkit-appearance: none; appearance: none;
+            ">Voltar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 1B — CONFIRMAÇÃO DE PRESENTE
+════════════════════════════════════════════ -->
+<div id="modal-gift" style="
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.82);
+    align-items: center; justify-content: center;
+    padding: 0 20px;
+">
+    <div style="
+        background: #111;
+        border: 1px solid #2a2a2a;
+        border-radius: 18px;
+        padding: 0;
+        max-width: 320px; width: 100%;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        animation: popIn .25s ease;
+    ">
+        <div style="background: linear-gradient(135deg, #c0394b, #9b2d3c); padding: 18px 20px; text-align:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:6px;">
+                <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/>
+                <line x1="12" y1="22" x2="12" y2="7"/>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+            </svg>
+            <p style="margin:0; font-size:0.9rem; font-weight:700; color:#fff; letter-spacing:0.3px;">Enviar um presente</p>
+        </div>
+        <div style="padding: 20px 22px 24px; text-align:center;">
+            <p style="margin:0 0 10px; font-size:0.92rem; font-weight:700; color:#fff;">Surpreenda com um gesto especial</p>
+            <p style="margin:0 0 18px; font-size:0.8rem; color:#bbb; line-height:1.65;">
+                Ao enviar um presente, você valoriza o trabalho da criadora de forma direta e especial.<br><br>
+                O pagamento é processado com segurança via <strong style="color:#fff;">PIX</strong>. Rápido, seguro e sem complicações.
+            </p>
+            <div style="height:1px; background:#222; margin-bottom:16px;"></div>
+            <div style="background:#1a1a1a; border-radius:10px; padding:12px 14px; margin-bottom:18px; text-align:left;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span style="font-size:0.75rem; color:#ccc;">Transação 100% segura e criptografada</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span style="font-size:0.75rem; color:#ccc;">Confirmação imediata via PIX</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span style="font-size:0.75rem; color:#ccc;">A criadora é notificada ao receber</span>
+                </div>
+            </div>
+            <button id="btn-gift-yes" style="
+                width: 100%; padding: 13px; margin-bottom: 10px;
+                border: none; border-radius: 50px;
+                background: linear-gradient(135deg, #c0394b, #9b2d3c);
+                color: #fff; font-size: 0.9rem; font-weight: 700;
+                cursor: pointer; letter-spacing: 0.2px;
+                -webkit-appearance: none; appearance: none;
+            ">Confirmar presente</button>
+            <button id="btn-gift-no" style="
+                width: 100%; padding: 11px;
+                border: 1px solid #2a2a2a; border-radius: 50px;
+                background: none; color: #888;
+                font-size: 0.82rem; cursor: pointer;
+                -webkit-appearance: none; appearance: none;
+            ">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 2 — PIX JÁ GERADO
+════════════════════════════════════════════ -->
+<div id="modal-limit" style="
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center;
+    padding: 0 20px;
+">
+    <div style="
+        background: #0e0e0e;
+        border-radius: 18px;
+        padding: 0; max-width: 320px; width: 100%;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+        animation: popIn .25s ease;
+    ">
+        <!-- Barra de status no topo -->
+        <div style="background:#c0394b; height:4px; width:100%;"></div>
+        <div style="padding: 24px 22px 24px; text-align:center;">
+            <!-- Ícone de cartão minimalista -->
+            <div style="width:52px; height:52px; border-radius:12px; background:#1a1a1a; border:1px solid #2a2a2a; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c0394b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <line x1="2" y1="10" x2="22" y2="10"/>
+                    <line x1="6" y1="15" x2="10" y2="15"/>
+                </svg>
+            </div>
+            <p style="margin:0 0 4px; font-size:0.65rem; font-weight:700; color:#c0394b; text-transform:uppercase; letter-spacing:1.5px;">Acao necessaria</p>
+            <p style="margin:0 0 14px; font-size:1rem; font-weight:700; color:#fff; line-height:1.3;">PIX aguardando pagamento</p>
+            <div style="height:1px; background:#1e1e1e; margin-bottom:14px;"></div>
+            <p style="margin:0 0 20px; font-size:0.8rem; color:#999; line-height:1.7; text-align:left;">
+                Um PIX foi gerado para sua assinatura. Para concluir, abra o aplicativo do seu banco e utilize a opção <strong style="color:#ddd;">PIX Copia e Cola</strong>.<br><br>
+                Seu acesso sera liberado automaticamente apos a confirmacao do pagamento.
+            </p>
+            <button id="btn-limit-close" style="
+                width: 100%; padding: 14px;
+                border: none; border-radius: 50px;
+                background: #c0394b;
+                color: #fff; font-size: 0.88rem; font-weight: 700;
+                cursor: pointer; letter-spacing: 0.3px;
+                -webkit-appearance: none; appearance: none;
+            ">Vou finalizar agora</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 3 — ACESSO RESTRITO (topo + sociais)
+════════════════════════════════════════════ -->
+<div id="modal-access" style="
+    display: none;
+    position: fixed; inset: 0; z-index: 9998;
+    background: rgba(0,0,0,0.80);
+    align-items: flex-end; justify-content: center;
+">
+    <div style="
+        background: #111;
+        border-radius: 24px 24px 0 0;
+        width: 100%; max-width: 430px;
+        padding: 0 0 28px;
+        box-shadow: 0 -8px 40px rgba(0,0,0,0.6);
+        animation: slideUp .3s ease;
+    ">
+        <!-- Puxador -->
+        <div style="width:36px; height:4px; background:#333; border-radius:4px; margin:12px auto 20px;"></div>
+        <!-- Linha vermelha decorativa -->
+        <div style="height:3px; background:linear-gradient(90deg,#c0394b,#9b2d3c); margin:0 0 22px;"></div>
+        <div style="padding: 0 22px;">
+            <p style="margin:0 0 6px; font-size:1.05rem; font-weight:800; color:#fff; letter-spacing:-0.3px;">Funcionalidade restrita</p>
+            <p style="margin:0 0 20px; font-size:0.82rem; color:#888; line-height:1.6;">
+                Esta área requer uma assinatura ativa. Assine um dos planos disponíveis para liberar o acesso completo ao perfil e todas as suas funcionalidades.
+            </p>
+            <!-- Destaque informativo -->
+            <div style="background:#1a1a1a; border-left:3px solid #c0394b; border-radius:0 10px 10px 0; padding:12px 14px; margin-bottom:20px;">
+                <p style="margin:0; font-size:0.78rem; color:#ccc; line-height:1.5;">
+                    Assinantes têm acesso a conteudo exclusivo, chat direto com a criadora e muito mais.
+                </p>
+            </div>
+            <button id="btn-access-cta" style="
+                width:100%; padding:15px;
+                border:none; border-radius:50px;
+                background:linear-gradient(135deg,#c0394b,#9b2d3c);
+                color:#fff; font-size:0.92rem; font-weight:700; cursor:pointer;
+                letter-spacing:0.2px; margin-bottom:10px;
+                -webkit-appearance:none; appearance:none;
+            ">Ver planos de assinatura</button>
+            <button id="btn-access-close" style="
+                width:100%; padding:13px;
+                border:1px solid #2a2a2a; border-radius:50px;
+                background:none; color:#666; font-size:0.82rem; cursor:pointer;
+                -webkit-appearance:none; appearance:none;
+            ">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+/* Fix Android: forçar cor branca nos botões */
+button { -webkit-tap-highlight-color: transparent; }
+#bottom-nav a { -webkit-tap-highlight-color: transparent; }
+</style>
+
+<script>
+(function() {
+    var PIX_KEY  = 'pix_generated_at';
+    var LIMIT_MS = 10 * 60 * 1000;
+    var pendingUrl = null;
+
+    // ── Botões de pagamento ──
+    var payLinks = document.querySelectorAll('a[href*="pay."]');
+    payLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            pendingUrl = link.href;
+
+            var savedAt = localStorage.getItem(PIX_KEY);
+            if (savedAt && (Date.now() - parseInt(savedAt)) < LIMIT_MS) {
+                showLimitModal(parseInt(savedAt));
+                return;
+            }
+
+            if (link.getAttribute('data-gift') === 'true') {
+                document.getElementById('modal-gift').style.display = 'flex';
+                return;
+            }
+
+            // Lê label e preço: prioriza data-attributes, depois lê do botão
+            var label = link.getAttribute('data-label');
+            var price = link.getAttribute('data-price');
+
+            if (!label || !price) {
+                var btn = link.querySelector('button');
+                if (btn) {
+                    var spans = btn.querySelectorAll('span');
+                    if (spans.length >= 2) {
+                        label = spans[0].textContent.trim();
+                        price = spans[spans.length - 1].textContent.trim();
+                    } else {
+                        var txt = btn.textContent.trim();
+                        var m = txt.match(/^(.*?)(R\$\s*[\d,\.]+.*)$/);
+                        if (m) { label = m[1].trim() || 'Plano'; price = m[2].trim(); }
+                    }
+                }
+            }
+
+            var labelEl = document.getElementById('modal-plan-label');
+            var priceEl = document.getElementById('modal-plan-price');
+            if (labelEl) labelEl.textContent = label || '—';
+            if (priceEl) priceEl.textContent = price || '—';
+            document.getElementById('modal-confirm').style.display = 'flex';
+        });
+    });
+
+    // ── Plano ──
+    document.getElementById('btn-confirm-yes').addEventListener('click', function() {
+        localStorage.setItem(PIX_KEY, Date.now().toString());
+        document.getElementById('modal-confirm').style.display = 'none';
+        window.open(pendingUrl, '_blank');
+    });
+    document.getElementById('btn-confirm-no').addEventListener('click', function() {
+        document.getElementById('modal-confirm').style.display = 'none';
+        pendingUrl = null;
+    });
+
+    // ── Presente ──
+    document.getElementById('btn-gift-yes').addEventListener('click', function() {
+        localStorage.setItem(PIX_KEY, Date.now().toString());
+        document.getElementById('modal-gift').style.display = 'none';
+        window.open(pendingUrl, '_blank');
+    });
+    document.getElementById('btn-gift-no').addEventListener('click', function() {
+        document.getElementById('modal-gift').style.display = 'none';
+        pendingUrl = null;
+    });
+
+    // ── PIX limitador ──
+    function showLimitModal(savedAt) {
+        document.getElementById('modal-limit').style.display = 'flex';
+        setTimeout(function() { localStorage.removeItem(PIX_KEY); }, LIMIT_MS - (Date.now() - savedAt));
+    }
+    document.getElementById('btn-limit-close').addEventListener('click', function() {
+        document.getElementById('modal-limit').style.display = 'none';
+    });
+
+    // ── Modal acesso restrito ──
+    function showAccessModal() {
+        document.getElementById('modal-access').style.display = 'flex';
+    }
+    document.getElementById('btn-access-close').addEventListener('click', function() {
+        document.getElementById('modal-access').style.display = 'none';
+    });
+    document.getElementById('btn-access-cta').addEventListener('click', function() {
+        document.getElementById('modal-access').style.display = 'none';
+        var sub = document.querySelector('.sub-section') || document.querySelector('.gift-bar');
+        if (sub) sub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // ── Botões do TOPO e SOCIAIS → modal acesso ──
+    ['btn-logo','btn-bell','btn-dots','btn-instagram','btn-xtwitter','btn-platform-logo'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', function(e) { e.preventDefault(); showAccessModal(); });
+    });
+
+    // ── Bottom nav: highlight + modal ──
+    var navLinks = document.querySelectorAll('#bottom-nav a');
+    navLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Remove ativo de todos
+            navLinks.forEach(function(l) {
+                l.style.color = 'var(--muted)';
+                l.classList.remove('active');
+            });
+            // Marca o clicado
+            link.style.color = '#ffffff';
+            link.classList.add('active');
+            showAccessModal();
+        });
+    });
+
+    // Fecha clicando fora
+    ['modal-confirm','modal-gift','modal-limit','modal-access'].forEach(function(id) {
+        document.getElementById(id).addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+    });
+
+})();
+</script>
+
+</body>
+</html>
+<div id="modal-confirm" style="
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.88);
+    align-items: flex-end; justify-content: center;
+">
+    <div style="
+        background: #111;
+        border-radius: 22px 22px 0 0;
+        width: 100%; max-width: 430px;
+        overflow: hidden;
+        animation: slideUp .3s ease;
+        padding-bottom: 16px;
+    ">
+        <!-- Capa -->
+        <div style="position:relative; height: 130px; overflow:hidden;">
+            <img src="capa_privacy_ant.jpg" style="width:100%; height:100%; object-fit:cover; object-position:center top; pointer-events:none; -webkit-user-drag:none;">
+            <div style="position:absolute; inset:0; background: linear-gradient(to bottom, transparent 40%, #111 100%);"></div>
+            <button id="btn-confirm-no" style="
+                position:absolute; top:10px; right:12px;
+                background:rgba(0,0,0,0.55); border:none; border-radius:50%;
+                width:30px; height:30px; color:#fff; font-size:1rem;
+                cursor:pointer; display:flex; align-items:center; justify-content:center;
+            ">✕</button>
+        </div>
+        <!-- Avatar + Nome -->
+        <div style="display:flex; align-items:center; gap:12px; padding: 0 16px 14px;">
+            <img src="privacy_img_ant.jpg" style="width:50px; height:50px; border-radius:50%; object-fit:cover; border:2px solid #333; margin-top:-20px; position:relative; z-index:2; pointer-events:none;">
+            <div>
+                <p style="margin:0; font-size:0.95rem; font-weight:700; color:#fff;" id="modal-creator-name">Bianca Ferreira</p>
+                <p style="margin:0; font-size:0.78rem; color:#888;" id="modal-creator-user">@biaferreira</p>
+            </div>
+        </div>
+        <!-- Divisor -->
+        <div style="height:1px; background:#222; margin: 0 16px 14px;"></div>
+        <!-- Benefícios -->
+        <div style="padding: 0 16px 14px;">
+            <p style="margin:0 0 10px; font-size:0.88rem; font-weight:700; color:#fff;">Benefícios exclusivos</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:#ccc;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Acesso completo ao conteúdo exclusivo
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:#ccc;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Chat direto com a criadora
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:#ccc;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Cancele quando quiser, sem burocracia
+                </div>
+            </div>
+        </div>
+        <!-- Divisor -->
+        <div style="height:1px; background:#222; margin: 0 16px 14px;"></div>
+        <!-- Pagamento -->
+        <div style="padding: 0 16px 16px;">
+            <p style="margin:0 0 2px; font-size:0.88rem; font-weight:700; color:#fff;">Formas de pagamento</p>
+            <p style="margin:0 0 4px; font-size:0.75rem; color:#888;" id="modal-plan-label">Plano selecionado</p>
+            <p style="margin:0 0 14px; font-size:1.4rem; font-weight:800; color:#fff;" id="modal-plan-price">—</p>
+            <button id="btn-confirm-yes" style="
+                width: 100%; padding: 14px;
+                border: none; border-radius: 50px;
+                background: linear-gradient(135deg, #c0394b, #9b2d3c);
+                color: #fff; font-size: 0.95rem; font-weight: 700;
+                cursor: pointer; letter-spacing: 0.3px;
+            ">Sim, quero assinar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 1B — CONFIRMAÇÃO DE PRESENTE
+════════════════════════════════════════════ -->
+<div id="modal-gift" style="
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.82);
+    align-items: center; justify-content: center;
+    padding: 0 20px;
+">
+    <div style="
+        background: #111;
+        border: 1px solid #2a2a2a;
+        border-radius: 18px;
+        padding: 0;
+        max-width: 320px; width: 100%;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        animation: popIn .25s ease;
+    ">
+        <!-- Header -->
+        <div style="background: linear-gradient(135deg, #c0394b, #9b2d3c); padding: 18px 20px; text-align:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:6px;">
+                <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+            </svg>
+            <p style="margin:0; font-size:0.9rem; font-weight:700; color:#fff; letter-spacing:0.3px;">Enviar um presente</p>
+        </div>
+        <!-- Corpo -->
+        <div style="padding: 20px 22px 24px; text-align:center;">
+            <p style="margin:0 0 10px; font-size:0.92rem; font-weight:700; color:#fff;">Surpreenda com um gesto especial</p>
+            <p style="margin:0 0 18px; font-size:0.8rem; color:#bbb; line-height:1.65;">
+                Ao enviar um presente, você valoriza o trabalho da criadora de forma direta e especial.<br><br>
+                O pagamento é processado com segurança via <strong style="color:#fff;">PIX</strong>. Rápido, seguro e sem complicações.
+            </p>
+            <div style="height:1px; background:#222; margin-bottom:16px;"></div>
+            <div style="background:#1a1a1a; border-radius:10px; padding:12px 14px; margin-bottom:18px; text-align:left;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span style="font-size:0.75rem; color:#ccc;">Transação 100% segura e criptografada</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span style="font-size:0.75rem; color:#ccc;">Confirmação imediata via PIX</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span style="font-size:0.75rem; color:#ccc;">A criadora é notificada ao receber</span>
+                </div>
+            </div>
+            <button id="btn-gift-yes" style="
+                width: 100%; padding: 13px; margin-bottom: 10px;
+                border: none; border-radius: 50px;
+                background: linear-gradient(135deg, #c0394b, #9b2d3c);
+                color: #fff; font-size: 0.9rem; font-weight: 700;
+                cursor: pointer; letter-spacing: 0.2px;
+            ">Confirmar presente</button>
+            <button id="btn-gift-no" style="
+                width: 100%; padding: 11px;
+                border: 1px solid #2a2a2a; border-radius: 50px;
+                background: none; color: #888;
+                font-size: 0.82rem; cursor: pointer;
+            ">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 2 — PIX JÁ GERADO (LIMITADOR)
+════════════════════════════════════════════ -->
+<div id="modal-limit" style="
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center;
+    padding: 0 20px;
+">
+    <div style="
+        background: #111;
+        border: 1px solid #2a2a2a;
+        border-radius: 18px;
+        padding: 0; max-width: 320px; width: 100%;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        animation: popIn .25s ease;
+    ">
+        <div style="background: linear-gradient(135deg, #c0394b, #9b2d3c); padding: 14px 20px;">
+            <p style="margin:0; font-size:0.72rem; font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:1px;">Pagamento pendente</p>
+        </div>
+        <div style="padding: 22px 22px 24px; text-align:center;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c0394b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px;">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+            <p style="margin:0 0 10px; font-size:0.97rem; font-weight:700; color:#fff;">Seu PIX foi gerado.</p>
+            <p style="margin:0 0 20px; font-size:0.81rem; color:#bbb; line-height:1.65;">
+                Acesse o aplicativo do seu banco, vá até a opção <strong style="color:#fff;">PIX Copia e Cola</strong> e conclua o pagamento para liberar seu acesso ao conteúdo exclusivo.<br><br>
+                Após a confirmação, o acesso será liberado automaticamente.
+            </p>
+            <button id="btn-limit-close" style="
+                width: 100%; padding: 13px;
+                border: none; border-radius: 50px;
+                background: linear-gradient(135deg, #c0394b, #9b2d3c);
+                color: #fff; font-size: 0.88rem; font-weight: 700;
+                cursor: pointer; letter-spacing: 0.2px;
+            ">Entendido, vou finalizar agora</button>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+</style>
+
+<script>
+(function() {
+    var PIX_KEY  = 'pix_generated_at';
+    var LIMIT_MS = 10 * 60 * 1000;
+    var pendingUrl = null;
+
+    var payLinks = document.querySelectorAll('a[href*="pay."]');
+
+    payLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            pendingUrl = link.href;
+
+            var savedAt = localStorage.getItem(PIX_KEY);
+
+            if (savedAt && (Date.now() - parseInt(savedAt)) < LIMIT_MS) {
+                showLimitModal(parseInt(savedAt));
+                return;
+            }
+
+            // ── É botão de PRESENTE? ──
+            if (link.getAttribute('data-gift') === 'true') {
+                document.getElementById('modal-gift').style.display = 'flex';
+                return;
+            }
+
+            // ── É botão de PLANO — lê label e preço dinamicamente ──
+            var btn = link.querySelector('button');
+            if (btn) {
+                var spans = btn.querySelectorAll('span');
+                if (spans.length >= 2) {
+                    document.getElementById('modal-plan-label').textContent = spans[0].textContent.trim();
+                    document.getElementById('modal-plan-price').textContent = spans[spans.length - 1].textContent.trim();
+                } else {
+                    var fullText = btn.textContent.trim();
+                    var parts = fullText.match(/^(.*?)(R\$\s*[\d,\.]+.*)$/);
+                    if (parts) {
+                        document.getElementById('modal-plan-label').textContent = parts[1].trim() || 'Plano';
+                        document.getElementById('modal-plan-price').textContent = parts[2].trim();
+                    }
+                }
+            }
+            document.getElementById('modal-confirm').style.display = 'flex';
+        });
+    });
+
+    // ── Plano: confirmar ──
+    document.getElementById('btn-confirm-yes').addEventListener('click', function() {
+        localStorage.setItem(PIX_KEY, Date.now().toString());
+        document.getElementById('modal-confirm').style.display = 'none';
+        window.open(pendingUrl, '_blank');
+    });
+    document.getElementById('btn-confirm-no').addEventListener('click', function() {
+        document.getElementById('modal-confirm').style.display = 'none';
+        pendingUrl = null;
+    });
+
+    // ── Presente: confirmar ──
+    document.getElementById('btn-gift-yes').addEventListener('click', function() {
+        localStorage.setItem(PIX_KEY, Date.now().toString());
+        document.getElementById('modal-gift').style.display = 'none';
+        window.open(pendingUrl, '_blank');
+    });
+    document.getElementById('btn-gift-no').addEventListener('click', function() {
+        document.getElementById('modal-gift').style.display = 'none';
+        pendingUrl = null;
+    });
+
+    // ── PIX já gerado ──
+    function showLimitModal(savedAt) {
+        document.getElementById('modal-limit').style.display = 'flex';
+        setTimeout(function() { localStorage.removeItem(PIX_KEY); }, LIMIT_MS - (Date.now() - savedAt));
+    }
+    document.getElementById('btn-limit-close').addEventListener('click', function() {
+        document.getElementById('modal-limit').style.display = 'none';
+    });
+
+    // Fecha clicando fora
+    ['modal-confirm', 'modal-gift', 'modal-limit'].forEach(function(id) {
+        document.getElementById(id).addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+    });
+
+})();
+</script>
+
+</body>
+</html>
